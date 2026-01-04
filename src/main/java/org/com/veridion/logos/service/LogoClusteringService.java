@@ -148,6 +148,9 @@ public class LogoClusteringService {
         List<List<HashedLogo>> finalClusters = clusterBySimilarity(validLogos);
         log.info("Phase 1 (Visual Strict) clusters: {}", finalClusters.size());
 
+        // Sorting by size
+        finalClusters.sort((a, b) -> Integer.compare(b.size(), a.size()));
+
         // 3. Append Error Cluster
         if (!errorLogos.isEmpty()) {
             finalClusters.add(errorLogos);
